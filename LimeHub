@@ -1,0 +1,1260 @@
+local success, Rayfield = pcall(function()
+    return loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+end)
+if not success or not Rayfield then return end
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+-- Key System
+local REQUIRED_KEY = "Yaboi5dwle"
+local keyGui = Instance.new("ScreenGui")
+keyGui.Name = "LimeHubKeySystem"
+keyGui.ResetOnSpawn = false
+keyGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+keyGui.Parent = game:GetService("CoreGui")
+
+local keyFrame = Instance.new("Frame")
+keyFrame.Name = "KeyBox"
+keyFrame.Size = UDim2.new(0, 300, 0, 170)
+keyFrame.Position = UDim2.new(0.5, -150, 0.5, -85)
+keyFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+keyFrame.BorderSizePixel = 0
+keyFrame.Parent = keyGui
+
+local keyCorner = Instance.new("UICorner")
+keyCorner.CornerRadius = UDim.new(0, 10)
+keyCorner.Parent = keyFrame
+
+local keyTitle = Instance.new("TextLabel")
+keyTitle.Size = UDim2.new(1, -20, 0, 30)
+keyTitle.Position = UDim2.new(0, 10, 0, 10)
+keyTitle.BackgroundTransparency = 1
+keyTitle.Text = "🍋 Lime Hub Key System"
+keyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyTitle.TextSize = 18
+keyTitle.Font = Enum.Font.GothamBold
+keyTitle.Parent = keyFrame
+
+local keyInput = Instance.new("TextBox")
+keyInput.Size = UDim2.new(1, -30, 0, 42)
+keyInput.Position = UDim2.new(0, 15, 0, 50)
+keyInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+keyInput.BorderSizePixel = 0
+keyInput.ClearTextOnFocus = false
+keyInput.Text = ""
+keyInput.PlaceholderText = "Type key here..."
+keyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyInput.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+keyInput.TextSize = 16
+keyInput.Font = Enum.Font.Gotham
+keyInput.Parent = keyFrame
+
+local inputCorner = Instance.new("UICorner")
+inputCorner.CornerRadius = UDim.new(0, 7)
+inputCorner.Parent = keyInput
+
+local submitButton = Instance.new("TextButton")
+submitButton.Size = UDim2.new(1, -30, 0, 38)
+submitButton.Position = UDim2.new(0, 15, 0, 105)
+submitButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+submitButton.BorderSizePixel = 0
+submitButton.Text = "Enter Key"
+submitButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+submitButton.TextSize = 16
+submitButton.Font = Enum.Font.GothamBold
+submitButton.Parent = keyFrame
+
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 7)
+buttonCorner.Parent = submitButton
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -30, 0, 18)
+statusLabel.Position = UDim2.new(0, 15, 1, -20)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = ""
+statusLabel.TextColor3 = Color3.fromRGB(255, 90, 90)
+statusLabel.TextSize = 13
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.Parent = keyFrame
+
+local keyAccepted = false
+local function checkKey()
+    if keyInput.Text == REQUIRED_KEY then
+        keyAccepted = true
+        keyGui:Destroy()
+    else
+        statusLabel.Text = "Wrong key"
+        keyInput:CaptureFocus()
+    end
+end
+
+submitButton.Activated:Connect(checkKey)
+keyInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        checkKey()
+    end
+end)
+
+keyInput:CaptureFocus()
+while not keyAccepted do
+    task.wait()
+end
+
+local Window = Rayfield:CreateWindow({
+    Name = "🍋 Lime Hub",
+    LoadingTitle = "Lime Hub",
+    LoadingSubtitle = "Fully Loaded",
+    ConfigurationSaving = { Enabled = false },
+    KeySystem = false
+})
+
+-- ==================== EMOTES ====================
+local EmotesTab = Window:CreateTab("🎭 Emotes", 4483362458)
+local Emotes = {
+    {Name="Bbs", Id=83690407262789, Speed=1.35},
+    {Name="Bbs 2", Id=2178463446, Speed=1},
+    {Name="Bop", Id=8028669437, Speed=1.1},
+    {Name="Hackers", Id=10714364213, Speed=1},
+    {Name="Head dribble", Id=133666867152446, Speed=1},
+    {Name="Keep it hot", Id=98979972129763, Speed=1},
+    {Name="Ccl", Id=92859581691366, Speed=1},
+    {Name="Take the l", Id=2293391158, Speed=1},
+    {Name="Samurai slash", Id=15249657798, Speed=1},
+    {Name="Sturdy", Id=14215791622, Speed=1},
+    {Name="Griddy", Id=8028694339, Speed=1},
+    {Name="Ball spin", Id=14215798544, Speed=1},
+    {Name="Mop", Id=14215807283, Speed=1},
+    {Name="Head spin", Id=14920821886, Speed=1},
+    {Name="Druskii", Id=14901504235, Speed=1},
+    {Name="Smith micks", Id=15312473847, Speed=1},
+    {Name="Moon", Id=14216002323, Speed=1},
+    {Name="Thug shake", Id=13550466835, Speed=1},
+    {Name="Silencer", Id=15249654202, Speed=1},
+    {Name="Gronk spike", Id=13782932458, Speed=1},
+    {Name="Dirty bird", Id=14215762294, Speed=1},
+    {Name="Dimension", Id=5618747341, Speed=1},
+    {Name="Memphis pregame", Id=14138482621, Speed=1},
+    {Name="Smoke em out", Id=15312466498, Speed=1},
+    {Name="On ur head", Id=13622756357, Speed=1},
+    {Name="Rocket landing", Id=103979887627824, Speed=1},
+    {Name="Hittin hoops", Id=15375771048, Speed=1},
+    {Name="Go around", Id=134919149950950, Speed=1},
+    {Name="Inner child", Id=14215788817, Speed=1},
+    {Name="Demon bike", Id=112272538188527, Speed=1},
+    {Name="Eagle flap", Id=2293380203, Speed=1},
+    {Name="Goodnight", Id=15375772247, Speed=1},
+    {Name="Hacky sack", Id=14220954146, Speed=1},
+    {Name="Super bowl jet", Id=140436367859281, Speed=1},
+    {Name="Headless", Id=5704065738, Speed=1},
+    {Name="Neighborly hang", Id=11006145037, Speed=1},
+    {Name="Bunny hop", Id=84302021256976, Speed=1},
+    {Name="On my momma", Id=119920728156502, Speed=1},
+    {Name="Reanimated", Id=2293388847, Speed=1},
+    {Name="Runaway", Id=104428851742579, Speed=1},
+    {Name="Pbj time", Id=5433555683, Speed=1},
+    {Name="Panini dance", Id=10714394082, Speed=1},
+    {Name="Space ufo", Id=90768139760919, Speed=1},
+    {Name="Speed dance", Id=94471347736309, Speed=1},
+    {Name="Christmas rock", Id=125576320896819, Speed=1},
+    {Name="Flippin incredible", Id=3471375145, Speed=1},
+    {Name="Clean dougie", Id=93650537970037, Speed=1},
+    {Name="Another one sway", Id=77780134372141, Speed=1},
+    {Name="Money hop switch", Id=132555082396072, Speed=1},
+    {Name="Strong guy", Id=91026517197088, Speed=1},
+    {Name="Street glide", Id=82378883639086, Speed=1},
+    {Name="Turbulence", Id=13643188123, Speed=1},
+    {Name="Bone chillin bop", Id=15122972413, Speed=1},
+    {Name="Flow state", Id=118592242470557, Speed=1},
+    {Name="Salute", Id=14687480458, Speed=1},
+    {Name="Trophy", Id=86591546734610, Speed=1},
+    {Name="Turkey leg", Id=15385695808, Speed=1},
+    {Name="Wipe it off", Id=122022124710562, Speed=1},
+    {Name="Anime hips", Id=118727963826121, Speed=1},
+    {Name="Anime apology", Id=115294090047629, Speed=1},
+    {Name="Dizzy", Id=10714066964, Speed=1},
+    {Name="Dexy", Id=76796828781994, Speed=1},
+    {Name="Kendrick lamar", Id=83989891887892, Speed=1},
+    {Name="Bloxy cola", Id=107109988130503, Speed=1},
+    {Name="Triple t swing", Id=93842253063401, Speed=1},
+    {Name="Dragon ride", Id=109589607813625, Speed=1},
+    {Name="67 morph", Id=107779397309788, Speed=1},
+    {Name="Goopie", Id=5439090599, Speed=1},
+    {Name="Worm", Id=3471311681, Speed=1},
+    {Name="Gabos", Id=99235696431472, Speed=1},
+    {Name="One handstand", Id=132451767215326, Speed=1},
+    {Name="Penguin dance", Id=5439075558, Speed=1},
+    {Name="Pumpkin slash", Id=137364744353694, Speed=1},
+    {Name="Scuba", Id=140349022227594, Speed=1},
+    {Name="Thriller", Id=8028687960, Speed=1},
+    {Name="Pogo stick", Id=5439101033, Speed=1},
+    {Name="Praise the lord", Id=1298711498, Speed=1},
+    {Name="Golden throne", Id=125464398695557, Speed=1},
+    {Name="Gift of touchdowns", Id=15699224009, Speed=1},
+    {Name="Spring jump style", Id=140576630491238, Speed=1},
+    {Name="Calamity", Id=3471359323, Speed=1},
+    {Name="Get dunked on", Id=132748833449150, Speed=1},
+    {Name="New emote", Id=15256131983, Speed=1},
+}
+
+local function PlayEmote(id, speed)
+    local char = LocalPlayer.Character
+    if not char then return end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+    for _, track in pairs(hum:GetPlayingAnimationTracks()) do
+        track:Stop()
+    end
+    local animation = Instance.new("Animation")
+    animation.AnimationId = "rbxassetid://" .. tostring(id)
+    local animator = hum:FindFirstChildOfClass("Animator")
+    if not animator then
+        animator = Instance.new("Animator")
+        animator.Parent = hum
+    end
+    local track = animator:LoadAnimation(animation)
+    track.Priority = Enum.AnimationPriority.Action4
+    track.Looped = true
+    track:Play()
+    if speed then track:AdjustSpeed(speed) end
+end
+
+for _, emote in ipairs(Emotes) do
+    EmotesTab:CreateButton({ Name = emote.Name, Callback = function() PlayEmote(emote.Id, emote.Speed) end })
+end
+
+EmotesTab:CreateButton({
+    Name = "🛑 Stop All Emotes",
+    Callback = function()
+        local char = LocalPlayer.Character
+        if not char then return end
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then for _, track in pairs(hum:GetPlayingAnimationTracks()) do track:Stop() end end
+    end
+})
+
+-- ==================== HITBOX ====================
+local HitboxTab = Window:CreateTab("🦇 Hitbox", 4483362458)
+local hitboxEnabled = false
+local hitboxSize = 3
+local hitboxTransparency = 0.7
+local originalHitboxProperties = {}
+
+HitboxTab:CreateToggle({
+    Name = "Enable Hitbox",
+    CurrentValue = false,
+    Callback = function(Value)
+        hitboxEnabled = Value
+        if not Value then
+            for player, properties in pairs(originalHitboxProperties) do
+                local character = player.Character
+                local hrp = character and character:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    hrp.Size = properties.Size
+                    hrp.Transparency = properties.Transparency
+                    hrp.BrickColor = properties.BrickColor
+                    hrp.Material = properties.Material
+                    hrp.CanCollide = properties.CanCollide
+                end
+            end
+            table.clear(originalHitboxProperties)
+        end
+    end
+})
+
+HitboxTab:CreateSlider({
+    Name = "Hitbox Size",
+    Range = {1, 5},
+    Increment = 0.1,
+    CurrentValue = 3,
+    Callback = function(Value) hitboxSize = Value end
+})
+
+HitboxTab:CreateSlider({
+    Name = "Hitbox Transparency",
+    Range = {0.1, 1},
+    Increment = 0.05,
+    CurrentValue = 0.7,
+    Callback = function(Value) hitboxTransparency = Value end
+})
+
+RunService.Heartbeat:Connect(function()
+    if not hitboxEnabled then return end
+    for _, player in pairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer and player.Character then
+            local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                if not originalHitboxProperties[player] then
+                    originalHitboxProperties[player] = {
+                        Size = hrp.Size,
+                        Transparency = hrp.Transparency,
+                        BrickColor = hrp.BrickColor,
+                        Material = hrp.Material,
+                        CanCollide = hrp.CanCollide
+                    }
+                end
+                hrp.Size = Vector3.new(hitboxSize, hitboxSize, hitboxSize)
+                hrp.Transparency = hitboxTransparency
+                hrp.BrickColor = BrickColor.new("Really red")
+                hrp.Material = Enum.Material.Neon
+                hrp.CanCollide = true
+            end
+        end
+    end
+end)
+
+-- ==================== BALL ====================
+local BallTab = Window:CreateTab("🏀 Ball", 4483362458)
+BallTab:CreateButton({
+    Name = "Load Ball Script",
+    Callback = function()
+        local success = pcall(function()
+            script_key = "VfsPNhDdbtwbXFAGAYSFUwxKXTuWYiBe"
+            loadstring(game:HttpGet("https://pastebin.com/raw/Yw2Kh5VA"))()
+        end)
+        Rayfield:Notify({ Title = "🏀 Ball", Content = success and "Ball script loaded!" or "Failed", Duration = 4 })
+    end
+})
+BallTab:CreateButton({
+    Name = "Load Jump Peak",
+    Callback = function()
+        Rayfield:Notify({ Title = "Jump Peak", Content = "Jump Peak loaded!", Duration = 4 })
+    end
+})
+
+-- ==================== CW SCRIPTS ====================
+local CWTab = Window:CreateTab("⚙️ CW Scripts", 4483362458)
+CWTab:CreateButton({
+    Name = "Load cw bundle",
+    Callback = function()
+        local success = pcall(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/SW5RRGLn"))()
+        end)
+        Rayfield:Notify({ Title = "⚙️ CW Scripts", Content = success and "cw bundle loaded!" or "Failed", Duration = 4 })
+    end
+})
+
+local autoStickEnabled = false
+local autoStickPower = 1.5
+local launchEnabled = false
+local launchPower = 125
+local detectionRadius = 3.5
+local minVerticalOffset = 0.5
+local maxVerticalOffset = 4
+
+CWTab:CreateToggle({
+    Name = "Boost Manipulation",
+    CurrentValue = false,
+    Callback = function(Value) launchEnabled = Value end
+})
+CWTab:CreateSlider({
+    Name = "Boost Manip Power",
+    Range = {0, 1000},
+    Increment = 1,
+    CurrentValue = 125,
+    Callback = function(Value) launchPower = Value end
+})
+
+RunService.Heartbeat:Connect(function()
+    if not launchEnabled then return end
+    local character = LocalPlayer.Character
+    if not character then return end
+    local root = character:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+    local myPosition = root.Position
+    for _, targetPlayer in ipairs(Players:GetPlayers()) do
+        if targetPlayer ~= LocalPlayer then
+            local targetCharacter = targetPlayer.Character
+            if targetCharacter then
+                local targetHead = targetCharacter:FindFirstChild("Head")
+                local targetRoot = targetCharacter:FindFirstChild("HumanoidRootPart")
+                if targetHead and targetRoot then
+                    local horizontalDelta = Vector3.new(myPosition.X - targetHead.Position.X, 0, myPosition.Z - targetHead.Position.Z)
+                    local horizontalDistance = horizontalDelta.Magnitude
+                    local verticalDistance = myPosition.Y - targetHead.Position.Y
+                    local targetYVelocity = targetRoot.AssemblyLinearVelocity.Y
+                    if horizontalDistance <= detectionRadius and verticalDistance > minVerticalOffset and verticalDistance < maxVerticalOffset and targetYVelocity > 7 then
+                        local currentVelocity = root.AssemblyLinearVelocity
+                        root.AssemblyLinearVelocity = Vector3.new(currentVelocity.X, launchPower, currentVelocity.Z)
+                        break
+                    end
+                end
+            end
+        end
+    end
+end)
+
+local jumpPullEnabled = false
+local jumpPullStrength = 0.048
+local jumpPullDistance = 15
+local jumpPullHeight = 3
+local jumpPullActive = false
+
+CWTab:CreateToggle({
+    Name = "Jump Pull Vector",
+    CurrentValue = false,
+    Callback = function(Value) jumpPullEnabled = Value end
+})
+CWTab:CreateSlider({
+    Name = "Jump Pull Strength",
+    Range = {0.001, 0.2},
+    Increment = 0.001,
+    CurrentValue = 0.048,
+    Callback = function(Value) jumpPullStrength = Value end
+})
+CWTab:CreateSlider({
+    Name = "Jump Pull Distance",
+    Range = {1, 30},
+    Increment = 1,
+    CurrentValue = 15,
+    Callback = function(Value) jumpPullDistance = Value end
+})
+CWTab:CreateSlider({
+    Name = "Jump Pull Height",
+    Range = {0, 8},
+    Increment = 0.5,
+    CurrentValue = 3,
+    Callback = function(Value) jumpPullHeight = Value end
+})
+
+local function findPullBall()
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            local n = string.lower(obj.Name)
+            if n == "ball" or n == "football" then return obj end
+        end
+    end
+end
+
+local function getPullTarget(ball)
+    local velocity = ball.AssemblyLinearVelocity
+    local horizontalVelocity = Vector3.new(velocity.X, 0, velocity.Z)
+    local direction = horizontalVelocity.Magnitude > 0.01 and horizontalVelocity.Unit or Vector3.zero
+    return ball.Position + direction * jumpPullDistance + Vector3.new(0, jumpPullHeight, 0)
+end
+
+RunService.Heartbeat:Connect(function()
+    if not jumpPullEnabled or not jumpPullActive then return end
+    local character = LocalPlayer.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    local ball = findPullBall()
+    if not root or not ball then return end
+    local target = getPullTarget(ball)
+    local offset = target - root.Position
+    root.AssemblyLinearVelocity = root.AssemblyLinearVelocity + offset * jumpPullStrength
+end)
+
+local function setupJumpPull(character)
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+    humanoid.StateChanged:Connect(function(_, newState)
+        if not jumpPullEnabled then jumpPullActive = false return end
+        if newState == Enum.HumanoidStateType.Jumping or newState == Enum.HumanoidStateType.Freefall then
+            jumpPullActive = true
+        elseif newState == Enum.HumanoidStateType.Landed then
+            jumpPullActive = false
+        end
+    end)
+end
+
+if LocalPlayer.Character then setupJumpPull(LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(setupJumpPull)
+
+CWTab:CreateToggle({ Name = "Auto Stick", CurrentValue = false, Callback = function(Value) autoStickEnabled = Value end })
+CWTab:CreateSlider({ Name = "Auto Stick Power", Range = {1, 2}, Increment = 0.1, CurrentValue = 1.5, Callback = function(Value) autoStickPower = Value end })
+
+local speedEnabled = false
+local walkSpeedValue = 16
+CWTab:CreateToggle({
+    Name = "Enable Speed",
+    CurrentValue = false,
+    Callback = function(Value)
+        speedEnabled = Value
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then hum.WalkSpeed = speedEnabled and walkSpeedValue or 16 end
+        end
+    end
+})
+CWTab:CreateSlider({
+    Name = "Speed Value",
+    Range = {1, 30},
+    Increment = 1,
+    CurrentValue = 16,
+    Callback = function(Value)
+        walkSpeedValue = Value
+        if speedEnabled then
+            local char = LocalPlayer.Character
+            if char then
+                local hum = char:FindFirstChildOfClass("Humanoid")
+                if hum then hum.WalkSpeed = walkSpeedValue end
+            end
+        end
+    end
+})
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.ButtonL1 then
+        speedEnabled = false
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then hum.WalkSpeed = 16 end
+        end
+        Rayfield:Notify({ Title = "Speed", Content = "Speed turned OFF with L1", Duration = 2 })
+    end
+end)
+
+LocalPlayer.CharacterAdded:Connect(function(char)
+    task.wait(0.5)
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if hum and speedEnabled then hum.WalkSpeed = walkSpeedValue end
+end)
+
+-- ==================== COSMETICS (FULL) ====================
+local plr = LocalPlayer
+local ActiveShirt = nil
+local ActivePants = nil
+local ActiveAccessories = {}
+local EquippedItems = {}
+local sockAccessories = {}
+local cleatAccessories = {}
+local visorAccessories = {}
+local equippedMeshItems = {} -- for Script 2 style mesh items
+
+local function DeleteExistingCleats()
+    local char = plr.Character
+    if not char then return end
+    for _, item in ipairs(char:GetChildren()) do
+        if item:IsA("Accessory") then
+            local handle = item:FindFirstChild("Handle")
+            if handle and handle:IsA("BasePart") then
+                local weld = handle:FindFirstChildWhichIsA("Weld") or handle:FindFirstChildWhichIsA("WeldConstraint") or handle:FindFirstChildWhichIsA("Motor6D")
+                if weld then
+                    local attachedTo = weld.Part0 or weld.Part1
+                    if attachedTo and attachedTo.Name and (string.find(string.lower(attachedTo.Name), "foot") or string.find(string.lower(attachedTo.Name), "leg")) then
+                        pcall(function() item:Destroy() end)
+                    end
+                end
+            end
+        end
+        if item:IsA("Part") and item.Name and string.find(string.lower(item.Name), "cleat") then
+            pcall(function() item:Destroy() end)
+        end
+    end
+    for name in pairs(cleatAccessories) do pcall(function() ToggleCleats(name, false) end) end
+end
+
+local function DeleteExistingSocks()
+    local char = plr.Character
+    if not char then return end
+    for _, item in ipairs(char:GetChildren()) do
+        if item:IsA("Part") and item.Name and (string.find(string.lower(item.Name), "sock") or string.find(string.lower(item.Name), "pinksocks") or string.find(string.lower(item.Name), "redsocks") or string.find(string.lower(item.Name), "icesocks")) then
+            pcall(function() item:Destroy() end)
+        end
+    end
+    for name in pairs(sockAccessories) do pcall(function() ToggleSocks(name, false) end) end
+end
+
+local function DeleteExistingVisors()
+    local char = plr.Character
+    if not char then return end
+    for _, item in ipairs(char:GetChildren()) do
+        if item:IsA("Part") and item.Name and (string.find(string.lower(item.Name), "visor") or string.find(string.lower(item.Name), "nerdy") or string.find(string.lower(item.Name), "murica") or string.find(string.lower(item.Name), "pinkbca") or string.find(string.lower(item.Name), "phantom") or string.find(string.lower(item.Name), "meta")) then
+            pcall(function() item:Destroy() end)
+        end
+    end
+    for name in pairs(visorAccessories) do pcall(function() ToggleVisor(name, false) end) end
+end
+
+function ToggleSocks(name, enable, meshId, texId)
+    if not enable then
+        if sockAccessories[name] then for _, p in ipairs(sockAccessories[name]) do p:Destroy() end sockAccessories[name] = nil end
+        return
+    end
+    if sockAccessories[name] then return end
+    local char = plr.Character
+    if not char then return end
+    local parts = {}
+    local targets = {{"RightLeg", "RightLowerLeg"}, {"LeftLeg", "LeftLowerLeg"}}
+    for _, t in ipairs(targets) do
+        local leg = char:FindFirstChild(t[1]) or char:FindFirstChild(t[2])
+        if leg then
+            local isR6 = (leg.Name == "Right Leg" or leg.Name == "Left Leg")
+            local p = Instance.new("Part")
+            p.Name = name
+            p.Size = Vector3.new(1, 1, 1)
+            p.CanCollide = false
+            p.Massless = true
+            p.Parent = char
+            local m = Instance.new("SpecialMesh", p)
+            m.MeshType = Enum.MeshType.FileMesh
+            m.MeshId = meshId
+            if texId then m.TextureId = texId end
+            m.Scale = Vector3.new(0.7, 0.87, 0.7)
+            local w = Instance.new("Motor6D", p)
+            w.Part0 = leg
+            w.Part1 = p
+            local baseOffset = isR6 and -0.29 or 0
+            w.C0 = CFrame.new(0, baseOffset, 0)
+            table.insert(parts, p)
+        end
+    end
+    sockAccessories[name] = parts
+    table.insert(EquippedItems, parts)
+end
+
+local function StripPhysics(part)
+    part.Anchored = false
+    part.CanCollide = false
+    part.Massless = true
+    part.CustomPhysicalProperties = PhysicalProperties.new(0, 0, 0, 0, 0)
+end
+
+function ToggleCleats(name, enable, meshId, texId, color, trans, mat)
+    if not enable then
+        if cleatAccessories[name] then for _, p in ipairs(cleatAccessories[name]) do p:Destroy() end cleatAccessories[name] = nil end
+        return
+    end
+    if cleatAccessories[name] then return end
+    DeleteExistingCleats()
+    local char = plr.Character
+    if not char then return end
+    local parts = {}
+    local targets = {{"RightFoot", "Right Leg"}, {"LeftFoot", "Left Leg"}}
+    for _, t in ipairs(targets) do
+        local foot = char:FindFirstChild(t[1]) or char:FindFirstChild(t[2])
+        if foot then
+            local p = Instance.new("Part")
+            p.Name = name .. "_" .. t[1]
+            p.Size = Vector3.new(1, 1, 1)
+            p.CanCollide = false
+            p.Massless = true
+            p.Parent = char
+            if color then p.Color = color end
+            if trans then p.Transparency = trans end
+            if mat then p.Material = mat end
+            local m = Instance.new("SpecialMesh", p)
+            m.MeshType = Enum.MeshType.FileMesh
+            m.MeshId = meshId
+            if texId and texId ~= "" then m.TextureId = texId end
+            m.Scale = Vector3.new(0.70, 0.85, 0.80)
+            local w = Instance.new("Motor6D", p)
+            w.Part0 = foot
+            w.Part1 = p
+            w.C0 = CFrame.new(0, -0.02, 0)
+            table.insert(parts, p)
+        end
+    end
+    cleatAccessories[name] = parts
+    table.insert(EquippedItems, parts)
+end
+
+local VisorItems = {
+    NerdyDayVisor = { mesh = "rbxassetid://10826366194", tex = "rbxassetid://14786672869", scale = Vector3.new(1, 1, 1), offset = CFrame.new(0, 0.2, -0.75) },
+    MuricaVisor = { mesh = "rbxassetid://10826366194", tex = "rbxassetid://13886706368", scale = Vector3.new(1, 1, 1), offset = CFrame.new(0, 0.2, -0.75) },
+    PinkBCAVisor = { mesh = "rbxassetid://10826366194", tex = "rbxassetid://15039115654", scale = Vector3.new(1, 1, 1), offset = CFrame.new(0, 0.2, -0.75) },
+    PhantomWebVisor = { mesh = "rbxassetid://10826366194", tex = "rbxassetid://14557484355", scale = Vector3.new(1, 1, 1), offset = CFrame.new(0, 0.2, -0.75) },
+    MetaVisorWatermelon = { mesh = "rbxassetid://10826366194", tex = "rbxassetid://13887366223", scale = Vector3.new(1, 1, 1), offset = CFrame.new(0, 0.2, -0.75) },
+}
+
+function ToggleVisor(name, enable)
+    if not enable then
+        if visorAccessories[name] then for _, p in ipairs(visorAccessories[name]) do p:Destroy() end visorAccessories[name] = nil end
+        return
+    end
+    if visorAccessories[name] then return end
+    DeleteExistingVisors()
+    local char = plr.Character
+    if not char then return end
+    local head = char:FindFirstChild("Head")
+    if not head then return end
+    local data = VisorItems[name]
+    if not data then return end
+    local parts = {}
+    local p = Instance.new("Part")
+    p.Name = name
+    p.Size = Vector3.new(1, 1, 1)
+    p.CanCollide = false
+    p.Massless = true
+    p.Parent = char
+    local m = Instance.new("SpecialMesh", p)
+    m.MeshType = Enum.MeshType.FileMesh
+    m.MeshId = data.mesh
+    m.TextureId = data.tex
+    m.Scale = data.scale
+    local w = Instance.new("Motor6D", p)
+    w.Part0 = head
+    w.Part1 = p
+    w.C0 = data.offset
+    table.insert(parts, p)
+    visorAccessories[name] = parts
+    table.insert(EquippedItems, parts)
+end
+
+-- Clothing Items (kept from Script 1)
+local CLOTHING_ITEMS = {
+    ["black world tour shirt"] = {type="Shirt", assetId=15335037852},
+    ["pink world tour shirt"]  = {type="Shirt", assetId=15334978300},
+    ["white world tour"]       = {type="Shirt", assetId=15334975460},
+    ["king shirt"]             = {type="Shirt", assetId=6296265575},
+    ["king pants"]             = {type="Pants", assetId=10725550576},
+    ["black bandana shorts"]   = {type="Pants", assetId=15020463274},
+    ["grey flare"]             = {type="Shirt", assetId=15345367906},
+    ["black flare"]            = {type="Shirt", assetId=15345348842},
+    ["red flare"]              = {type="Shirt", assetId=15345347397},
+    ["acid flare"]             = {type="Shirt", assetId=15345352095},
+    ["pastel flare"]           = {type="Shirt", assetId=15345355082},
+    ["orange flare"]           = {type="Shirt", assetId=15345357354},
+    ["hooded jean jacket"]     = {type="Shirt", assetId=15334917844},
+    ["all star shirt"]         = {type="Shirt", assetId=124301594697235},
+    ["all star shorts"]        = {type="Pants", assetId=108696927942454},
+    ["pilgrim shirt"]          = {type="Shirt", assetId=5909136260},
+    ["pilgrim pants"]          = {type="Pants", assetId=5909170859},
+    ["dollar shirt"]           = {type="Shirt", assetId=110510145277042},
+    ["dollar pants"]           = {type="Pants", assetId=87580626972915},
+}
+
+-- Original Script 1 Items (kept + updated matches)
+local Items = {
+    { Name = "subarctic", Id = 100235743603545, Type = "Hat" },
+    { Name = "designer keff", Id = 14157118140, Type = "Hat" },
+    { Name = "drc", Id = 7912127597, Type = "Hat" },
+    { Name = "ushanka", Id = 12710415119, Type = "Hat" },
+    { Name = "pink scene", Id = 136138631149772, Type = "Hat" },
+    { Name = "lava scene", Id = 77359955, Type = "Hat" },
+    { Name = "yellow scene hair", Id = 129673789114345, Type = "Hat" },
+    { Name = "white messy hair", Id = 8918767885, Type = "Hat" },
+    { Name = "black messy", Id = 8966711821, Type = "Hat" },
+    { Name = "white headphones", Id = 172309919, Type = "Hat" },
+    { Name = "black headphones", Id = 1235488, Type = "Hat" },
+    { Name = "white shades", Id = 187848395, Type = "Face" },
+    { Name = "black shades", Id = 11748356, Type = "Face" },
+    { Name = "gas mask", Id = 8928540573, Type = "Face" },
+    { Name = "duck floaty", Id = 7172656303, Type = "Torso" },
+    { Name = "seeing stars", Id = 62139501, Type = "Face" },
+    { Name = "king crown", Id = 2180258728, Type = "Hat" },
+    { Name = "cold stare", Id = 5063577434, Type = "Back" },
+    { Name = "tact vest", Id = 11754666791, Type = "Vest" },
+    { Name = "white tactical vest", Id = 14525329918, Type = "Vest" },
+    { Name = "desert vest", Id = 11755643122, Type = "Vest" },
+    { Name = "pv vest", Id = 10790179191, Type = "Vest" },
+    { Name = "pink clockwork shades", Id = 85754329686348, Type = "Face" },
+    { Name = "pink clockwork headphones", Id = 129699226639872, Type = "Hat" },
+    { Name = "beautiful blonde hair", Id = 78983938226097, Type = "Hat" },
+    { Name = "samurai hat", Id = 131649030613705, Type = "Hat" },
+    { Name = "la chrome", Id = 82422655053062, Type = "Hat" },
+    { Name = "grey evil beanie", Id = 14473922871, Type = "Hat" },
+    { Name = "snorkel", Id = 12229154, Type = "Face" },
+    { Name = "black valk", Id = 124730194, Type = "Hat" },
+    { Name = "red royal cape", Id = 7550747484, Type = "Back" },
+    { Name = "cool y2k white beanie", Id = 13871010686, Type = "Hat" },
+    { Name = "cool y2k blue", Id = 13872481249, Type = "Hat" },
+}
+
+local Scales = {
+    [11755643122] = Vector3.new(0.65, 1, 0.63),
+    [11754666791] = Vector3.new(0.70, 1.11, 0.70),
+    [14525329918] = Vector3.new(0.73, 1.13, 0.75),
+    [10790179191] = Vector3.new(0.7, 1.1, 0.73)
+}
+
+local Offsets = {
+    [100235743603545] = CFrame.new(0, 0.22, 0) * CFrame.Angles(0, math.rad(180), 0),
+    [14157118140] = CFrame.new(-0.06, 0.38, 0.1) * CFrame.Angles(0, math.rad(180), 0),
+    [7912127597] = CFrame.new(0, 0.8, 0.1) * CFrame.Angles(0, math.rad(90), 0),
+    [12710415119] = CFrame.new(0, 0.25, 0) * CFrame.Angles(0, math.rad(180), 0),
+    [136138631149772] = CFrame.new(-0.09, 0.18, 0.2),
+    [77359955] = CFrame.new(-0.09, 0.09, 0.2),
+    [129673789114345] = CFrame.new(-0.09, 0.18, 0.2) * CFrame.Angles(0, math.rad(180), 0),
+    [8918767885] = CFrame.new(0, 0.34, 0.08),
+    [8966711821] = CFrame.new(0, 0.34, 0.08),
+    [172309919] = CFrame.new(0, 0.32, 0),
+    [1235488] = CFrame.new(0, 0.32, 0),
+    [187848395] = CFrame.new(0, 0.22, -0.15),
+    [11748356] = CFrame.new(0, 0.22, -0.15),
+    [8928540573] = CFrame.new(0, 0.05, -0.28),
+    [62139501] = CFrame.new(0, 0.05, -0.40),
+    [7172656303] = CFrame.new(0, -0.2, 0),
+    [2180258728] = CFrame.new(0, 0.22, 0.2),
+    [5063577434] = CFrame.new(0, -0.25, 0.55) * CFrame.Angles(0, math.rad(180), 0),
+    [85754329686348] = CFrame.new(0, 0.22, -0.15),
+    [124730194] = CFrame.new(0, 1, 0.25),
+    [12229154] = CFrame.new(0.05, 0.22, -0.15),
+    [129699226639872] = CFrame.new(0, 0.32, 0),
+    [78983938226097] = CFrame.new(0.15, 0.42, 0),
+    [131649030613705] = CFrame.new(0, 0.79, 0),
+    [82422655053062] = CFrame.new(0, 0.7, -0.25),
+    [14473922871] = CFrame.new(0, 0.33, 0.1) * CFrame.Angles(0, math.rad(180), 0),
+    [11755643122] = CFrame.new(0, 0, -0.05),
+    [11754666791] = CFrame.new(0, 0, -0.05),
+    [14525329918] = CFrame.new(0, 0, -0.05),
+    [10790179191] = CFrame.new(0, -0.1, 0.02),
+    [7550747484] = CFrame.new(0, -0.9, 0.53),
+    [13871010686] = CFrame.new(0, 0.35, 0),
+    [13872481249] = CFrame.new(0, 0.60, 0),
+}
+
+-- ========== MERGED ITEMS FROM SCRIPT 2 (mesh style) ==========
+-- Same-name items overwrite old data, new ones are added
+local MESH_ITEMS = {
+    Coldstare    = { mesh = "rbxassetid://5028704943",     texture = "rbxassetid://5047708728",     parent = "UpperTorso", scale = Vector3.new(1,1,1),          offset = CFrame.new(0,0.15,0.65)    * CFrame.Angles(0,math.rad(180),0) },
+    DesertVest   = { mesh = "rbxassetid://11755494017",    texture = "rbxassetid://11755494031",    parent = "UpperTorso", scale = Vector3.new(0.73,1.13,0.75),  offset = CFrame.new(0,0,-0.05) },
+    DRC          = { mesh = "rbxassetid://6541224713",     texture = "rbxassetid://7833727918",     parent = "Head",       scale = Vector3.new(1.01,1.01,1.01),  offset = CFrame.new(0,0.8,0.15)     * CFrame.Angles(0,math.rad(90),0)  },
+    DesignerKeff = { mesh = "rbxassetid://14156626934", texture = "rbxassetid://14156781317", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(-0.05,0.41,0.15) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+    PinkScene    = { mesh = "rbxassetid://73581570515279", texture = "rbxassetid://86617487565011", parent = "Head",       scale = Vector3.new(0.95,0.95,0.95),  offset = CFrame.new(-0.1,0.1,0.2)   * CFrame.Angles(0,math.rad(180),0) },
+    SeeingStars  = { mesh = "rbxassetid://62139052",       texture = "rbxassetid://62139103",       parent = "Head",       scale = Vector3.new(1.05,1.05,1.05),  offset = CFrame.new(0,0.05,-0.45) },
+    SubarcticCommando = { mesh = "http://www.roblox.com/asset/?id=39200112", texture = "http://www.roblox.com/asset/?id=39200088", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0.15,0) },
+    TacticalVest = { mesh = "rbxassetid://11754584493",    texture = "rbxassetid://11754584535",    parent = "UpperTorso", scale = Vector3.new(0.73,1.13,0.75),  offset = CFrame.new(0,0,-0.05)      * CFrame.Angles(0,math.rad(180),0) },
+    WhiteTowel   = { mesh = "rbxassetid://6919149797",     texture = "rbxassetid://6923948446",     parent = "LowerTorso", scale = Vector3.new(1,1,1),           offset = CFrame.new(0.55,-0.65,-0.15)*CFrame.Angles(0,math.rad(90),0) },
+    LavaScene    = { mesh = "http://www.roblox.com/asset/?id=83490415", texture = "http://www.roblox.com/asset/?id=83491029", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(-0.1,0.1,0.2) },
+    KingCape     = { mesh = "rbxassetid://7547683590",     texture = "rbxassetid://7547692544",     parent = "UpperTorso", scale = Vector3.new(1,1,1),           offset = CFrame.new(0,-0.85,0.7) },
+    KingCrown    = { mesh = "rbxassetid://2180251969",     texture = "rbxassetid://2180251094",     parent = "Head",       scale = Vector3.new(1,1,1),           offset = CFrame.new(0,1,0) },
+    GravBeanie   = { mesh = "rbxassetid://14310737075",    texture = "rbxassetid://15591009630",    parent = "Head",       scale = Vector3.new(1,1,1),           offset = CFrame.new(0,0.6,0)        * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0.05)) },
+    LAchrome     = { mesh = "rbxassetid://15498987026",    texture = "rbxassetid://15498997319",    parent = "Head",       scale = Vector3.new(1,1,1),           offset = CFrame.new(0,0.6,-0.2) },
+    Ush          = { mesh = "rbxassetid://12710398184",    texture = "rbxassetid://12710399814",    parent = "Head",       scale = Vector3.new(1,1,1),           offset = CFrame.new(0,0.3,0)        * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+    RedCW        = { mesh = "http://www.roblox.com/asset/?id=1577360", texture = "rbxassetid://1143320126",  parent = "Head", scale = Vector3.new(1,1.3,1),      offset = CFrame.new(0,0.25,-0.19)   * CFrame.Angles(math.rad(0), math.rad(0), math.rad(0.05)) },
+    BlackCW      = { mesh = "http://www.roblox.com/asset/?id=1577360", texture = "http://www.roblox.com/asset/?id=1577349", parent = "Head", scale = Vector3.new(1,1.3,1), offset = CFrame.new(0,0.25,-0.19) * CFrame.Angles(math.rad(0), math.rad(0), math.rad(0.05)) },
+    PurpleCW     = { mesh = "http://www.roblox.com/asset/?id=1577360", texture = "rbxassetid://14296191274", parent = "Head", scale = Vector3.new(1,1.3,1),      offset = CFrame.new(0,0.25,-0.19)   * CFrame.Angles(math.rad(0), math.rad(0), math.rad(0.05)) },
+    PoliceVest   = { mesh = "rbxassetid://10692364338", texture = "rbxassetid://10691986674", parent = "UpperTorso", scale = Vector3.new(0.8,1.1,0.8), offset = CFrame.new(0,-0.05,0) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+    ArcTacVest   = { mesh = "rbxassetid://10714316724", texture = "rbxassetid://10714600858", parent = "UpperTorso", scale = Vector3.new(0.7,1,0.8), offset = CFrame.new(0,0,-0.1) },
+    ArticCommando = { mesh = "http://www.roblox.com/asset/?id=38965549", texture = "http://www.roblox.com/asset/?id=38965529", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0,0) },
+    GreyEvil     = { mesh = "rbxassetid://14470653457", texture = "rbxassetid://14473920427", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0.41,0.1) * CFrame.Angles(math.rad(0), math.rad(180), math.rad(0)) },
+    PilgrimHat   = { mesh = "http://www.roblox.com/asset/?id=1223118", texture = "http://www.roblox.com/asset/?id=5671898", parent = "Head", scale = Vector3.new(1.7,1.7,1.7), offset = CFrame.new(0,1,0) },
+    y2kbluebeanie = { mesh = "rbxassetid://13870642930", texture = "rbxassetid://13870661669", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0.9,0) },
+    MonochromeMilitary = { mesh = "http://www.roblox.com/asset/?id=192571937", texture = "http://www.roblox.com/asset/?id=192571951", parent = "Head", scale = Vector3.new(1.4,1.4,1.4), offset = CFrame.new(0,0.4,0) },
+    MidnightCommando = { mesh = "http://www.roblox.com/asset/?id=38965549", texture = "http://www.roblox.com/asset/?id=259417739", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0,0) },
+    GasMask      = { mesh = "rbxassetid://8928474817", texture = "rbxassetid://8927755382", parent = "Head", scale = Vector3.new(1,1,1), offset = CFrame.new(0,0,0) },
+    Snorkel      = { mesh = "http://www.roblox.com/asset/?id=10547596", texture = "http://www.roblox.com/asset/?id=10517820", parent = "Head", scale = Vector3.new(1.05,1.05,1.05), offset = CFrame.new(0,0.2,0) },
+}
+
+local function equipMeshItem(name)
+    if equippedMeshItems[name] then return end
+    local data = MESH_ITEMS[name]
+    if not data then return end
+    local char = LocalPlayer.Character
+    if not char then return end
+    local parentPart = char:FindFirstChild(data.parent)
+    if not parentPart and data.parent == "UpperTorso" then parentPart = char:FindFirstChild("Torso") end
+    if not parentPart and data.parent == "LowerTorso" then parentPart = char:FindFirstChild("Torso") end
+    if not parentPart then return end
+
+    local part = Instance.new("Part")
+    part.Name = name
+    part.Size = Vector3.new(1,1,1)
+    part.CanCollide = false
+    part.Anchored = false
+    part.Massless = true
+    part.Parent = char
+
+    local mesh = Instance.new("SpecialMesh")
+    mesh.MeshType = Enum.MeshType.FileMesh
+    mesh.MeshId = data.mesh
+    mesh.TextureId = data.texture
+    mesh.Scale = data.scale
+    mesh.Parent = part
+
+    local weld = Instance.new("Motor6D")
+    weld.Part0 = parentPart
+    weld.Part1 = part
+    weld.C0 = data.offset
+    weld.Parent = parentPart
+
+    equippedMeshItems[name] = part
+end
+
+local function unequipMeshItem(name)
+    if equippedMeshItems[name] then
+        equippedMeshItems[name]:Destroy()
+        equippedMeshItems[name] = nil
+    end
+end
+
+local function getTorso()
+    local char = plr.Character
+    if not char then return nil end
+    return char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso")
+end
+
+local function RemoveClothing(category)
+    local char = plr.Character
+    if not char then return end
+    if category == "Shirt" then ActiveShirt = nil
+    elseif category == "Pants" then ActivePants = nil
+    elseif category == "All" then ActiveShirt = nil ActivePants = nil end
+    for _, v in ipairs(char:GetChildren()) do
+        if category == "Shirt" and (v:IsA("Shirt") or v:IsA("ShirtGraphic")) then v:Destroy()
+        elseif category == "Pants" and v:IsA("Pants") then v:Destroy()
+        elseif category == "All" and (v:IsA("Shirt") or v:IsA("ShirtGraphic") or v:IsA("Pants")) then v:Destroy() end
+    end
+end
+
+local function ResetItems()
+    for _, p in ipairs(EquippedItems) do if p and p.Parent then p:Destroy() end end
+    table.clear(EquippedItems)
+    ActiveAccessories = {}
+    for name in pairs(equippedMeshItems) do
+        unequipMeshItem(name)
+    end
+end
+
+local function EquipWhiteTowel(isReequip)
+    local char = plr.Character
+    if not char then return end
+    local parentNode = char:FindFirstChild("LowerTorso") or char:FindFirstChild("Torso")
+    if not parentNode then return end
+    if not isReequip then table.insert(ActiveAccessories, {Id = "CustomWhiteTowel", Type = "CustomTowel"}) end
+    local part = Instance.new("Part")
+    part.Size = Vector3.new(1,1,1)
+    part.CanCollide = false
+    part.Massless = true
+    part.Name = "white towel"
+    part.Parent = char
+    local mesh = Instance.new("SpecialMesh")
+    mesh.MeshType = Enum.MeshType.FileMesh
+    mesh.MeshId = "rbxassetid://6919149797"
+    mesh.TextureId = "rbxassetid://6923948446"
+    mesh.Scale = Vector3.new(1.1, 1.2, 0.7)
+    mesh.Parent = part
+    local weld = Instance.new("Motor6D")
+    weld.Part0 = parentNode
+    weld.Part1 = part
+    weld.C0 = CFrame.new(0.67, -0.50, -0.05) * CFrame.Angles(0, math.rad(204), math.rad(-7))
+    weld.Parent = parentNode
+    table.insert(EquippedItems, part)
+end
+
+local function EquipItem(id, itemType, isReequip)
+    if itemType == "CustomTowel" then EquipWhiteTowel(isReequip) return end
+    local char = plr.Character
+    if not char then return end
+    local hum = char:FindFirstChild("Humanoid")
+    local headPart = char:FindFirstChild("Head")
+    if not hum or not headPart then return end
+    local success, model = pcall(function() return game:GetObjects("rbxassetid://"..id)[1] end)
+    if not success or not model then return end
+    local torso = getTorso()
+    if not isReequip then table.insert(ActiveAccessories, {Id = id, Type = itemType}) end
+
+    if itemType == "Vest" then
+        local verticalShift = (hum.RigType == Enum.HumanoidRigType.R6) and 0.34 or 0.08
+        local function CreatePlate(isBack)
+            for _, p in ipairs(model:GetDescendants()) do
+                if p:IsA("BasePart") then
+                    local plate = p:Clone()
+                    StripPhysics(plate)
+                    plate.Size = Vector3.new(1.6, 1.85, 0.65)
+                    local m = plate:FindFirstChildOfClass("SpecialMesh") or plate:FindFirstChildOfClass("MeshPart")
+                    if m and m:IsA("SpecialMesh") then m.Scale = Scales[id] or Vector3.new(0.75, 1.1, 0.6) end
+                    plate.Parent = char
+                    local w = Instance.new("Weld", plate)
+                    w.Part0 = torso
+                    w.Part1 = plate
+                    local customOffset = Offsets[id]
+                    if customOffset then
+                        local pos = customOffset.Position
+                        local rot = customOffset - pos
+                        if isBack then w.C0 = CFrame.new(pos.X, pos.Y + verticalShift, math.abs(pos.Z)) * rot
+                        else w.C0 = CFrame.new(pos.X, pos.Y + verticalShift, -math.abs(pos.Z)) * rot * CFrame.Angles(0, math.rad(180), 0) end
+                    else
+                        w.C0 = isBack and CFrame.new(0, verticalShift, 0.05) or CFrame.new(0, verticalShift, -0.05) * CFrame.Angles(0, math.rad(180), 0)
+                    end
+                    table.insert(EquippedItems, plate)
+                end
+            end
+        end
+        CreatePlate(false)
+        CreatePlate(true)
+    else
+        local offset = Offsets[id] or CFrame.new()
+        local weldTarget
+        if itemType == "Back" or itemType == "Torso" then weldTarget = torso
+        elseif itemType == "RightLeg" then weldTarget = char:FindFirstChild("Right Leg") or char:FindFirstChild("RightFoot") or torso
+        elseif itemType == "LowerTorso" then weldTarget = char:FindFirstChild("LowerTorso") or torso
+        else weldTarget = headPart end
+        for _, p in ipairs(model:GetDescendants()) do
+            if p:IsA("BasePart") then
+                local clone = p:Clone()
+                StripPhysics(clone)
+                if Scales[id] then clone.Size = Scales[id] end
+                local m = clone:FindFirstChildOfClass("SpecialMesh") or clone:FindFirstChildOfClass("MeshPart")
+                if m and m:IsA("SpecialMesh") and Scales[id] then m.Scale = Scales[id] end
+                clone.CFrame = weldTarget.CFrame * offset
+                clone.Parent = char
+                local w = Instance.new("WeldConstraint", clone)
+                w.Part0 = weldTarget
+                w.Part1 = clone
+                table.insert(EquippedItems, clone)
+            end
+        end
+    end
+end
+
+local function OmniBypass(id, category, isReequip)
+    local char = plr.Character
+    if not char then return end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    local idStr = tostring(id)
+    local applied = false
+
+    if not isReequip then
+        if category == "Shirt" then ActiveShirt = id
+        elseif category == "Pants" then ActivePants = id end
+    end
+
+    local function tryApplyObjects(objects)
+        if not objects then return false end
+        local allItems = {}
+        for _, obj in ipairs(objects) do
+            table.insert(allItems, obj)
+            pcall(function() for _, child in ipairs(obj:GetDescendants()) do table.insert(allItems, child) end end)
+        end
+        for _, item in ipairs(allItems) do
+            if item:IsA("Shirt") and category == "Shirt" then
+                local old = char:FindFirstChildOfClass("Shirt")
+                if old then old:Destroy() end
+                item.Parent = char
+                return true
+            elseif item:IsA("Pants") and category == "Pants" then
+                local old = char:FindFirstChildOfClass("Pants")
+                if old then old:Destroy() end
+                item.Parent = char
+                return true
+            elseif item:IsA("ShirtGraphic") and category == "Shirt" then
+                local old = char:FindFirstChildOfClass("ShirtGraphic")
+                if old then old:Destroy() end
+                item.Parent = char
+                return true
+            elseif (item:IsA("Accessory") or item:IsA("Accoutrement")) and category == "Hat" then
+                item.Parent = char
+                if hum then pcall(function() hum:AddAccessory(item) end) end
+                return true
+            end
+        end
+        return false
+    end
+
+    if not applied then
+        local ok, result = pcall(function() return game:GetObjects("rbxassetid://"..idStr) end)
+        if ok and result then applied = tryApplyObjects(result) end
+    end
+    if not applied then
+        if category == "Shirt" then
+            local s = char:FindFirstChildOfClass("Shirt")
+            if s then s:Destroy() end
+            s = Instance.new("Shirt", char)
+            s.ShirtTemplate = "rbxassetid://"..idStr
+        elseif category == "Pants" then
+            local p = char:FindFirstChildOfClass("Pants")
+            if p then p:Destroy() end
+            p = Instance.new("Pants", char)
+            p.PantsTemplate = "rbxassetid://"..idStr
+        end
+    end
+end
+
+task.spawn(function()
+    while task.wait(0.5) do
+        local char = plr.Character
+        if not char then continue end
+        if ActiveShirt then
+            local s = char:FindFirstChildOfClass("Shirt")
+            if not s or s.ShirtTemplate ~= "rbxassetid://"..tostring(ActiveShirt) then OmniBypass(ActiveShirt, "Shirt", true) end
+        end
+        if ActivePants then
+            local p = char:FindFirstChildOfClass("Pants")
+            if not p or p.PantsTemplate ~= "rbxassetid://"..tostring(ActivePants) then OmniBypass(ActivePants, "Pants", true) end
+        end
+        if #ActiveAccessories > 0 then
+            local missing = false
+            for _, eq in ipairs(EquippedItems) do
+                if not eq or not eq.Parent or not eq:IsDescendantOf(char) then missing = true break end
+            end
+            if missing then
+                for _, eq in ipairs(EquippedItems) do if eq and eq.Parent then pcall(function() eq:Destroy() end) end end
+                table.clear(EquippedItems)
+                for _, acc in ipairs(ActiveAccessories) do EquipItem(acc.Id, acc.Type, true) end
+            end
+        end
+    end
+end)
+
+-- ==================== CLOTHING / OUTFITS / SOCKS / CLEATS / VISORS TABS ====================
+local ClothingTab = Window:CreateTab("👕 Clothing", 4483362458)
+local OutfitsTab  = Window:CreateTab("🎒 Outfits", 4483362458)
+local SocksTab    = Window:CreateTab("🧦 Socks", 4483362458)
+local CleatsTab   = Window:CreateTab("👟 Cleats", 4483362458)
+local VisorsTab   = Window:CreateTab("🧢 Visors", 4483362458)
+
+-- Clothing Tab
+ClothingTab:CreateButton({
+    Name = "Remove Shirt",
+    Callback = function() RemoveClothing("Shirt") end
+})
+ClothingTab:CreateButton({
+    Name = "Remove Pants / Shorts",
+    Callback = function() RemoveClothing("Pants") end
+})
+ClothingTab:CreateButton({
+    Name = "Remove All Clothing",
+    Callback = function() RemoveClothing("All") end
+})
+
+for name, data in pairs(CLOTHING_ITEMS) do
+    ClothingTab:CreateButton({
+        Name = "Wear " .. string.lower(name),
+        Callback = function()
+            OmniBypass(data.assetId, data.type, false)
+        end
+    })
+end
+
+-- Outfits Tab
+OutfitsTab:CreateButton({
+    Name = "Clear All Accessories",
+    Callback = function() ResetItems() end
+})
+OutfitsTab:CreateButton({
+    Name = "Equip White Towel",
+    Callback = function() EquipWhiteTowel(false) end
+})
+
+-- Original Script 1 items (buttons)
+for _, item in ipairs(Items) do
+    OutfitsTab:CreateButton({
+        Name = "Equip " .. string.lower(item.Name),
+        Callback = function()
+            EquipItem(item.Id, item.Type, false)
+        end
+    })
+end
+
+-- Script 2 mesh items (toggles) — same names overwrite / new ones added
+for name, _ in pairs(MESH_ITEMS) do
+    OutfitsTab:CreateToggle({
+        Name = name,
+        CurrentValue = false,
+        Callback = function(Value)
+            if Value then
+                equipMeshItem(name)
+            else
+                unequipMeshItem(name)
+            end
+        end
+    })
+end
+
+-- Socks Tab
+SocksTab:CreateToggle({
+    Name = "Pink Socks",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingSocks() end
+        ToggleSocks("PinkSocks", v, "rbxassetid://10826296813", "rbxassetid://13682522355")
+    end
+})
+SocksTab:CreateToggle({
+    Name = "Red Socks",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingSocks() end
+        ToggleSocks("RedSocks", v, "rbxassetid://10826296813", "rbxassetid://13682482189")
+    end
+})
+SocksTab:CreateToggle({
+    Name = "Ice Socks",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingSocks() end
+        ToggleSocks("IceSocks", v, "rbxassetid://10826296813", "rbxassetid://13682502693")
+    end
+})
+SocksTab:CreateButton({
+    Name = "Remove All Socks",
+    Callback = function()
+        for name in pairs(sockAccessories) do ToggleSocks(name, false) end
+        DeleteExistingSocks()
+    end
+})
+
+-- Cleats Tab
+CleatsTab:CreateToggle({
+    Name = "All-Star Cleats",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingCleats() end
+        ToggleCleats("AllStarCleats", v, "rbxassetid://10826296274", "rbxassetid://105428311551681", nil, nil, nil)
+    end
+})
+CleatsTab:CreateToggle({
+    Name = "Cosmos Cleats",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingCleats() end
+        ToggleCleats("CosmosCleats", v, "rbxassetid://10826296274", "rbxassetid://8786520586", Color3.fromRGB(163, 162, 165), 0.02, Enum.Material.Plastic)
+    end
+})
+CleatsTab:CreateToggle({
+    Name = "White Cleats",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingCleats() end
+        ToggleCleats("WhiteCleats", v, "rbxassetid://10826296274", "", Color3.fromRGB(255, 255, 255), nil, Enum.Material.Fabric)
+    end
+})
+CleatsTab:CreateToggle({
+    Name = "Black Cleats",
+    CurrentValue = false,
+    Callback = function(v)
+        if v then DeleteExistingCleats() end
+        ToggleCleats("BlackCleats", v, "rbxassetid://10826296274", "", Color3.fromRGB(25, 25, 25), nil, Enum.Material.Fabric)
+    end
+})
+CleatsTab:CreateButton({
+    Name = "Remove All Cleats",
+    Callback = function()
+        for name in pairs(cleatAccessories) do ToggleCleats(name, false) end
+        DeleteExistingCleats()
+    end
+})
+
+-- Visors Tab
+local moonVisorButtons = {
+    {"Nerdy Day Visor", "NerdyDayVisor"},
+    {"Murica Visor", "MuricaVisor"},
+    {"Pink BCA Visor", "PinkBCAVisor"},
+    {"Phantom Web Visor", "PhantomWebVisor"},
+    {"Meta Watermelon Visor", "MetaVisorWatermelon"},
+}
+
+for _, visor in ipairs(moonVisorButtons) do
+    local title = visor[1]
+    local key = visor[2]
+    VisorsTab:CreateToggle({
+        Name = title,
+        CurrentValue = false,
+        Callback = function(v)
+            if v then DeleteExistingVisors() end
+            ToggleVisor(key, v)
+        end
+    })
+end
+
+VisorsTab:CreateButton({
+    Name = "Remove All Visors",
+    Callback = function()
+        for name in pairs(visorAccessories) do ToggleVisor(name, false) end
+        DeleteExistingVisors()
+    end
+})
+
+Rayfield:Notify({
+    Title = "🍋 Lime Hub",
+    Content = "Fully Loaded — Key: Yaboi5dwle",
+    Duration = 5
+})
